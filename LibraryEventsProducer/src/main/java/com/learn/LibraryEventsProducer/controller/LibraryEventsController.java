@@ -23,8 +23,12 @@ public class LibraryEventsController {
     @PostMapping("v1/libraryEvent")
     public ResponseEntity<LibraryEvent> postLibraryEvent(@RequestBody LibraryEvent libraryEvent) throws JsonProcessingException, ExecutionException, InterruptedException {
 
-        libraryEventProducer.sendMessageSync(libraryEvent);
+        libraryEventProducer.sendMessageProducerRecord(libraryEvent);
         log.info("executed");
         return new ResponseEntity<>(libraryEvent, HttpStatus.CREATED);
     }
 }
+
+
+//    sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+//        sudo sysctl-w net.ipv6.conf.default.disable_ipv6=1

@@ -4,11 +4,18 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.learn.LibraryEventsProducer.domain.LibraryEvent;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.header.Header;
+import org.apache.kafka.common.header.Headers;
+import org.apache.kafka.common.header.internals.RecordHeader;
+import org.apache.kafka.common.header.internals.RecordHeaders;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
@@ -46,6 +53,21 @@ public class LibraryEventProducer {
         var result = kafkaTemplate.send("library-events", libraryEvent.getLibraryEventId(),
                 objectMapper.writeValueAsString(libraryEvent)).get();
         handleSuccess(libraryEvent.getLibraryEventId(), libraryEvent.toString(), result);
+    }
+
+    public void sendMessageProducerRecord(LibraryEvent libraryEvent) throws ExecutionException, InterruptedException, JsonProcessingException {
+        String value = objectMapper.writeValueAsString(libraryEvent);
+        Headers headers = new RecordHeaders();
+        headers.add(new RecordHeader("name", "mahesh".getBytes()));
+        ProducerRecord<Integer, String> producerRecord = new ProducerRecord<>("library-events", 0,
+                libraryEvent.getLibraryEventId(), value, headers);
+        var completableFuture = kafkaTemplate.send(producerRecord);
+        completableFuture.whenComplete((result, error) -> {
+            if(error != null) handleError(libraryEvent.getLibraryEventId(), value,
+                    error);
+            else handleSuccess(libraryEvent.getLibraryEventId(), value, result);
+        });
+
     }
 
     private void handleSuccess(Integer key, String value, SendResult<Integer, String> sendResult) {
