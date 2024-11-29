@@ -59,7 +59,8 @@ public class LibraryEventProducer {
         String value = objectMapper.writeValueAsString(libraryEvent);
         Headers headers = new RecordHeaders();
         headers.add(new RecordHeader("name", "mahesh".getBytes()));
-        ProducerRecord<Integer, String> producerRecord = new ProducerRecord<>("library-events", 0,
+        ProducerRecord<Integer, String> producerRecord = new ProducerRecord<>("library-events",
+                libraryEvent.getLibraryEventId(),
                 libraryEvent.getLibraryEventId(), value, headers);
         var completableFuture = kafkaTemplate.send(producerRecord);
         completableFuture.whenComplete((result, error) -> {
