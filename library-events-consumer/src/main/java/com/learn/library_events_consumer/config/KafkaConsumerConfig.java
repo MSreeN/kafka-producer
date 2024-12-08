@@ -34,7 +34,8 @@ public class KafkaConsumerConfig {
         hashMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
         hashMap.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, IntegerDeserializer.class);
         hashMap.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        hashMap.put(ConsumerConfig.GROUP_ID_CONFIG, "library-events-listener-group");
+        hashMap.put(ConsumerConfig.GROUP_ID_CONFIG, "library-events-listener-group-5");
+        hashMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         return new DefaultKafkaConsumerFactory<>(hashMap);
     }
 }
