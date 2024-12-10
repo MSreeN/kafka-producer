@@ -23,7 +23,8 @@ public class LibraryEventConsumerManualCommit {
     @KafkaListener(containerFactory = "kafkaMessageListenerContainer",
     topicPartitions = {
             @TopicPartition(topic = "library-events", partitions = "1")
-    })
+    },
+    concurrency = "2")
     public void consumer(ConsumerRecord<Integer, String> consumerRecord, Acknowledgment acknowledgment) throws JsonProcessingException {
         log.info("Consumer library event: {}", consumerRecord.value());
         LibraryEvent libraryEvent = objectMapper.readValue(consumerRecord.value(), LibraryEvent.class);

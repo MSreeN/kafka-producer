@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class LibraryEventConsumer {
 
     @KafkaListener(topicPartitions = {
-            @TopicPartition(topic = "library-events", partitions = "1")
+            @TopicPartition(topic = "library-events", partitions = "0")
     })
     public void consumer(String libraryEvent){
         log.info("Consumer library event: {}", libraryEvent);

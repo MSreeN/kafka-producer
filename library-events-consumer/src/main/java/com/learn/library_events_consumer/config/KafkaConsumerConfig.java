@@ -29,7 +29,6 @@ public class KafkaConsumerConfig {
     }
 
     public ConsumerFactory<Integer, String> consumerFactory() {
-        DefaultKafkaConsumerFactory<Integer, String> consumerFactory;
         HashMap<String, Object> hashMap = new HashMap<>();
         hashMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
         hashMap.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, IntegerDeserializer.class);
