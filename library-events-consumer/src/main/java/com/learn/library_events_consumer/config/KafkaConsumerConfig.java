@@ -10,7 +10,9 @@ import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.listener.ConcurrentMessageListenerContainer;
 import org.springframework.kafka.listener.ContainerProperties;
+import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.kafka.listener.KafkaMessageListenerContainer;
+import org.springframework.util.backoff.FixedBackOff;
 
 import java.util.HashMap;
 
@@ -24,6 +26,7 @@ public class KafkaConsumerConfig {
                 new ConcurrentKafkaListenerContainerFactory<>();
         container.setConsumerFactory(consumerFactory());
         container.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
+        container.setCommonErrorHandler(defaultErrorHandler());
 //        container.getContainerProperties().setSyncCommits(false);
         return container;
     }
@@ -36,5 +39,11 @@ public class KafkaConsumerConfig {
         hashMap.put(ConsumerConfig.GROUP_ID_CONFIG, "library-events-listener-group-5");
         hashMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         return new DefaultKafkaConsumerFactory<>(hashMap);
+    }
+
+    public DefaultErrorHandler defaultErrorHandler(){
+//        BackOff with interval and no.of retry attempts
+        FixedBackOff fixedBackOff = new FixedBackOff(1000L, 3L);
+        return new DefaultErrorHandler(fixedBackOff);
     }
 }
