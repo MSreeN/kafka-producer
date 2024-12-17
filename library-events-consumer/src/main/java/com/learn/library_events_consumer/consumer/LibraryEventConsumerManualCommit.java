@@ -22,7 +22,7 @@ public class LibraryEventConsumerManualCommit {
 
     @KafkaListener(containerFactory = "kafkaMessageListenerContainer",
     topicPartitions = {
-            @TopicPartition(topic = "library-events", partitions = "1")
+            @TopicPartition(topic = "library-events", partitions = "0")
     },
     concurrency = "2")
     public void consumer(ConsumerRecord<Integer, String> consumerRecord, Acknowledgment acknowledgment) throws JsonProcessingException {
