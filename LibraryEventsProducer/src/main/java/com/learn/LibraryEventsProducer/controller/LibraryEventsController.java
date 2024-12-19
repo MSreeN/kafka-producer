@@ -23,7 +23,8 @@ public class LibraryEventsController {
     @PostMapping("v1/libraryEvent")
     public ResponseEntity<LibraryEvent> postLibraryEvent(@RequestBody LibraryEvent libraryEvent) throws JsonProcessingException, ExecutionException, InterruptedException {
 
-        libraryEventProducer.sendMessageProducerRecord(libraryEvent);
+//        libraryEventProducer.sendMessageProducerRecord(libraryEvent);
+        libraryEventProducer.sendMessageSync(libraryEvent);
         log.info("executed");
         return new ResponseEntity<>(libraryEvent, HttpStatus.CREATED);
     }

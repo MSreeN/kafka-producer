@@ -50,6 +50,7 @@ public class LibraryEventProducer {
     public void sendMessageSync(LibraryEvent libraryEvent) throws JsonProcessingException, ExecutionException, InterruptedException {
        //get method is like block in spring reactive.
         //you could see a log saying "ProducerConfig values" which prints the fetched values
+        log.info("Sending event to kafka");
         var result = kafkaTemplate.send("library-events", libraryEvent.getLibraryEventId(),
                 objectMapper.writeValueAsString(libraryEvent)).get();
         handleSuccess(libraryEvent.getLibraryEventId(), libraryEvent.toString(), result);
