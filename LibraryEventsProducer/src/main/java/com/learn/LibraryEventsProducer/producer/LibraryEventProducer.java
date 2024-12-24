@@ -51,9 +51,16 @@ public class LibraryEventProducer {
        //get method is like block in spring reactive.
         //you could see a log saying "ProducerConfig values" which prints the fetched values
         log.info("Sending event to kafka");
-        var result = kafkaTemplate.send("library-events", libraryEvent.getLibraryEventId(),
-                objectMapper.writeValueAsString(libraryEvent)).get();
-        handleSuccess(libraryEvent.getLibraryEventId(), libraryEvent.toString(), result);
+        CompletableFuture<SendResult<Integer, String>> result = kafkaTemplate.send("library-events",
+                libraryEvent.getLibraryEventId(),
+                objectMapper.writeValueAsString(libraryEvent));
+        result.whenComplete( (res, error) -> {
+            if(error != null){
+                log.error("Sending message to broker has failed!");
+            } else{
+            handleSuccess(libraryEvent.getLibraryEventId(), libraryEvent.toString(), res);
+            }
+        });
     }
 
     public void sendMessageProducerRecord(LibraryEvent libraryEvent) throws ExecutionException, InterruptedException, JsonProcessingException {

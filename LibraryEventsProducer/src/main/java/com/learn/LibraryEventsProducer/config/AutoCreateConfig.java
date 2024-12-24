@@ -56,6 +56,7 @@ public class AutoCreateConfig {
         configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, IntegerSerializer.class);
         configs.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, 5000);
         configs.put(ProducerConfig.TRANSACTION_TIMEOUT_CONFIG, 5000);
+        configs.put(ProducerConfig.MAX_BLOCK_MS_CONFIG, 5000);
         return new DefaultKafkaProducerFactory<>(configs);
     }
 }
