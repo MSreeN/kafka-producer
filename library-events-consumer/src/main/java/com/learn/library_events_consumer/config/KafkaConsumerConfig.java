@@ -1,5 +1,6 @@
 package com.learn.library_events_consumer.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.IntegerDeserializer;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -17,6 +18,7 @@ import org.springframework.util.backoff.FixedBackOff;
 import java.util.HashMap;
 
 @Configuration
+@Slf4j
 public class KafkaConsumerConfig {
 
 
@@ -28,6 +30,7 @@ public class KafkaConsumerConfig {
         container.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
         container.setCommonErrorHandler(defaultErrorHandler());
 //        container.getContainerProperties().setSyncCommits(false);
+        container.setCommonErrorHandler(defaultErrorHandler());
         return container;
     }
 
@@ -44,6 +47,10 @@ public class KafkaConsumerConfig {
     public DefaultErrorHandler defaultErrorHandler(){
 //        BackOff with interval and no.of retry attempts
         FixedBackOff fixedBackOff = new FixedBackOff(1000L, 3L);
-        return new DefaultErrorHandler(fixedBackOff);
+        DefaultErrorHandler defaultErrorHandler = new DefaultErrorHandler(fixedBackOff);
+        defaultErrorHandler.setRetryListeners((record, ex, deliveryAttempt) -> {
+            log.info("Retrying reading the record, retry count: {}", deliveryAttempt);
+        });
+        return  defaultErrorHandler;
     }
 }

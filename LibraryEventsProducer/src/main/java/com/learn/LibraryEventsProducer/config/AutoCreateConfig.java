@@ -46,7 +46,7 @@ public class AutoCreateConfig {
     @Bean
     public ProducerFactory<Integer, String> producerFactory(){
         Map<String, Object> configs = new HashMap<>();
-        configs.put(ProducerConfig.RETRIES_CONFIG, 0);
+        configs.put(ProducerConfig.RETRIES_CONFIG, 100);
 //        configs.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
         configs.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, 1);
         configs.put(ProducerConfig.RETRY_BACKOFF_MS_CONFIG, 1000);
